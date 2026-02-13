@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAST.MOGGA.MEPO | Streetwear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --accent: #ff0000;
+            --bg: #000000;
+            --surface: #111111;
+            --text: #ffffff;
+        }
+
+        /* Хуудсыг зөөлөн гүйлгэдэг болгох шидэт код */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0; padding: 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(0,0,0,0.95);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo { font-weight: 900; font-size: 1.5rem; letter-spacing: 2px; cursor: pointer; }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.4), #000), 
+                        url('https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1976') center/cover;
+        }
+
+        .hero h1 { font-size: clamp(3rem, 12vw, 7rem); font-weight: 900; margin-bottom: 20px; }
+
+        /* ===== SECTIONS ===== */
+        .container { padding: 100px 5%; }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            border-left: 6px solid var(--accent);
+            padding-left: 20px;
+            text-transform: uppercase;
+        }
+
+        /* Products Grid */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+
+        .product-card {
+            background: var(--surface);
+            padding-bottom: 20px;
+            text-align: center;
+            transition: 0.4s;
+        }
+        
+        .product-card:hover { transform: scale(1.02); }
+
+        .img-placeholder {
+            width: 100%;
+            height: 400px;
+            background: #222;
+            object-fit: cover;
+        }
+
+        .buy-btn {
+            background: white;
+            border: none;
+            padding: 12px 25px;
+            font-weight: 900;
+            margin-top: 15px;
+            cursor: pointer;
+            width: 80%;
+        }
+
+        .buy-btn:hover { background: var(--accent); color: white; }
+
+        /* Checkout Area */
+        .order-section {
+            background: var(--surface);
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .order-section { grid-template-columns: 1fr; }
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #000;
+            border: 1px solid #333;
+            color: white;
+            outline: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            font-weight: 900;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        footer { text-align: center; padding: 50px; color: #444; font-size: 0.8rem; }
+
+    </style>
+</head>
+<body id="home"> <nav>
+    <div class="logo" onclick="location.href='#home'">D.M.M</div>
+    <div class="nav-links">
+        <a href="#home">Нүүр</a>
+        <a href="#shop">Бараа</a>
+        <a href="#checkout">Захиалах</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>DAST MOGGA</h1>
+    <p style="letter-spacing: 8px; color: #888;">NEW ERA STREETWEAR</p>
+    <button onclick="location.href='#shop'" style="margin-top: 30px; padding: 15px 40px; background: transparent; color: white; border: 1px solid white; cursor: pointer; font-weight: 700;">ЦУГЛУУЛГА ҮЗЭХ</button>
+</section>
+
+<div class="container" id="shop"> <h2 class="section-title">Хувцаснууд</h2>
+    
+    <div class="products">
+        <div class="product-card">
+            <img src="/zurag/mogga hoodie.jpg" class="img-placeholder" alt="Hoodie">
+            <h3 style="margin-top: 15px;">MOGGA Hoodie</h3>
+            <p style="color: var(--accent); font-weight: 900;">150,000₮</p>
+            <button class="buy-btn" onclick="addToCart('MOGGA Hoodie', 150000)">САГСАНД НЭМЭХ</button>
+        </div>
+        
+        <div class="product-card">
+            <img src="/zurag/mogga omd.jpg" class="img-placeholder" alt="Pants">
+            <h3 style="margin-top: 15px;">MOGGA Pants</h3>
+            <p style="color: var(--accent); font-weight: 900;">100,000₮</p>
+            <button class="buy-btn" onclick="addToCart('MOGGA Pants', 100000)">САГСАНД НЭМЭХ</button>
+        </div>
+
+        <div class="product-card">
+            <img src="/zurag/mepo.jpg" class="img-placeholder" alt="Mepo">
+            <h3 style="margin-top: 15px;">MEPO Special</h3>
+            <p style="color: var(--accent); font-weight: 900;">300,000₮</p>
+            <button class="buy-btn" onclick="addToCart('MEPO Special', 300000)">САГСАНД НЭМЭХ</button>
+        </div>
+    </div>
+
+    <div id="checkout"> <h2 class="section-title">Захиалга баталгаажуулах</h2>
+        <div class="order-section">
+            <div>
+                <h3>Таны сагс</h3><br>
+                <div id="cartDisplay">Сагс хоосон байна</div>
+                <hr style="margin: 20px 0; border: 0.5px solid #222;">
+                <h4>Нийт: <span id="totalPrice" style="color: var(--accent);">0</span>₮</h4>
+            </div>
+            
+            <div>
+                <h3>Мэдээлэл бөглөх</h3><br>
+                <input type="text" id="userName" placeholder="Нэрээ оруулна уу">
+                <input type="text" id="userPhone" placeholder="Утасны дугаар">
+                <textarea id="userAddr" rows="4" placeholder="Хүргэлтийн хаяг"></textarea>
+                <button class="submit-btn" onclick="sendToTelegram()">ЗАХИАЛАХ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 DAST.MOGGA.MEPO OFFICIAL STORE</p>
+</footer>
+
+<script>
+    let cart = [];
+    const BOT_TOKEN = "8365452540:AAEa-4t9GrfFwavAm70ZiEJseGsxEBS5iB4";
+    const CHAT_ID = "8220998475";
+
+    function addToCart(name, price) {
+        cart.push({name, price});
+        updateCart();
+        // Сагсанд нэмэнгүүт захиалга руу автоматаар очихгүй, 
+        // харин хэрэглэгчид "нэмэгдлээ" гэсэн дохио өгнө.
+    }
+
+    function updateCart() {
+        const display = document.getElementById("cartDisplay");
+        const totalDisp = document.getElementById("totalPrice");
+        
+        if(cart.length === 0) {
+            display.innerHTML = "Сагс хоосон байна";
+            totalDisp.innerText = "0";
+            return;
+        }
+
+        display.innerHTML = cart.map(item => `<div>• ${item.name} - ${item.price.toLocaleString()}₮</div>`).join('');
+        let total = cart.reduce((sum, item) => sum + item.price, 0);
+        totalDisp.innerText = total.toLocaleString();
+    }
+
+    async function sendToTelegram() {
+        const name = document.getElementById("userName").value;
+        const phone = document.getElementById("userPhone").value;
+        const addr = document.getElementById("userAddr").value;
+
+        if(cart.length === 0 || !name || !phone || !addr) {
+            alert("Мэдээллээ бүрэн бөглөнө үү!");
+            return;
+        }
+
+        let items = cart.map(i => i.name).join(', ');
+        let total = cart.reduce((sum, item) => sum + item.price, 0);
+        
+        let text = `🔥 ШИНЭ ЗАХИАЛГА 🔥\n\n👤 Нэр: ${name}\n📞 Утас: ${phone}\n📍 Хаяг: ${addr}\n🛍 Бараа: ${items}\n💰 Нийт: ${total.toLocaleString()}₮`;
+
+        const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(text)}`;
+        
+        try {
+            await fetch(url);
+            alert("Захиалга амжилттай илгээгдлээ!");
+            cart = [];
+            updateCart();
+            // Бүх талбарыг цэвэрлэх
+            document.getElementById("userName").value = "";
+            document.getElementById("userPhone").value = "";
+            document.getElementById("userAddr").value = "";
+        } catch(e) {
+            alert("Алдаа гарлаа!");
+        }
+    }
+</script>
+
+</body>
+</html>
